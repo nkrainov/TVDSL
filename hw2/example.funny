@@ -11,6 +11,6 @@ minmax(a:int[]) requires length(a) > 0 returns mn:int, mx:int {
 
 normalize(a:int[]) requires length(a) >= 2 returns b:int[] {
     b = a; // copy
-    mn, mx = minmax(b)
+    mn, mx = minmax(b);
     if (mx != mn) { b[0] = mn; b[1] = mx; }
 }
