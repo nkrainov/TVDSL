@@ -1,0 +1,39 @@
+function gcdIter(a: int, b: int) requires a > 0 and b > 0 returns g: int uses x, y {
+    x = a;
+    y = b;
+    while (x != y) invariant x > 0 and y > 0 {
+        if (x > y) { x = x - y; } else { y = y - x; }
+    }
+    g = x;
+}
+
+function findFirst(a: int[], x: int) returns i: int uses k, n {
+    i = -1;
+    k = 0;
+    n = length(a);
+    while (k < n) {
+        if (a[k] == x) {
+            i = k;
+            k = n;
+        } else {
+            k = k + 1;
+        }
+    }
+}
+
+function minmax(a: int[]) requires length(a) > 0 returns mn: int, mx: int uses i {
+    mn = a[0];
+    mx = a[0];
+    i = 1;
+    while (i < length(a)) {
+        if (a[i] < mn) mn = a[i];
+        if (a[i] > mx) mx = a[i];
+        i = i + 1;
+    }
+}
+
+function demo(a: int) returns x: int uses y, z {
+    y = 2 + 3 * a - a;
+    z = y * 1 - 0;
+    if (true) x = z + 0; else x = 100 / (a - a);
+}
