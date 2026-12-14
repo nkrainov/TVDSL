@@ -1,0 +1,41 @@
+MODULE main
+
+VAR
+    state : {idle, req, ack, error_state};
+
+DEFINE
+    request := (state = req);
+    response := (state = ack);
+    waiting := (state = idle);
+    error := (state = error_state);
+
+ASSIGN
+    init(state) := idle;
+
+    next(state) :=
+        case
+            state = idle       : req;
+            state = req        : {req, ack};
+            state = ack        : idle;
+            state = error_state: error_state;
+        esac;
+
+-- request and response are never active at same time
+CTLSPEC AG !(request & response)
+
+-- next state after response is idle.
+CTLSPEC AG (response -> AX waiting)
+
+-- next state after idle is a request.
+CTLSPEC AG (waiting -> AX request)
+
+-- the error state is absorbing.
+CTLSPEC AG (error -> AX error)
+
+FAIRNESS !(state = req)
+
+-- every request is eventually answered (with weak fairness).
+CTLSPEC AG (request -> AF response)
+
+-- there exists a path to a response.
+CTLSPEC EF response
