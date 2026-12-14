@@ -1,0 +1,11 @@
+// Сгенерировано CMake из data/dfa_min.txt.
+#include <string_view>
+
+namespace funny {
+
+std::string_view embedded_dfa() {
+    static const char text[] = R"funny_dfa(@FUNNY_DFA_TEXT@)funny_dfa";
+    return text;
+}
+
+}
